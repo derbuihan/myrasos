@@ -28,6 +28,8 @@ endif()
 add_executable(kernel
         src/start.S
         src/kernel.c
+        src/uart.c
+        src/uart.h
 )
 
 target_compile_options(kernel PRIVATE
