@@ -91,15 +91,15 @@ debug 用には `scripts/qemu-debug.sh` を使う。
 1. project root を求める
 2. `cmake-build-debug` を configure する
 3. `kernel` を build する
-4. QEMU を debug 待ちで起動する
+4. QEMU を起動する
 
 QEMU 起動オプションのうち重要なのは次。
 
-- `-S`
 - `-gdb tcp:127.0.0.1:1234`
+- 必要なときだけ付ける `-S`
 
-`-S` があるので、QEMU は起動直後に停止したまま待つ。
 `-gdb tcp:127.0.0.1:1234` があるので、GDB から接続できる。
+`-S` を付けたときだけ、QEMU は起動直後に停止したまま待つ。
 
 ## Debug
 
@@ -109,8 +109,17 @@ QEMU 起動オプションのうち重要なのは次。
 ./scripts/qemu-debug.sh
 ```
 
-この時点ではまだ CPU が止まっているので、
-UART の文字は出ない。
+この形では QEMU はそのまま実行を始める。
+
+起動直後で停止させたいときは、
+次のように `-S` を付ける。
+
+```bash
+./scripts/qemu-debug.sh -S
+```
+
+この場合は CPU が止まったままなので、
+UART の文字はまだ出ない。
 
 次に 2 つ目のターミナルで GDB をつなぐ。
 

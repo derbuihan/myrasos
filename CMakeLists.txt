@@ -1,35 +1,38 @@
 cmake_minimum_required(VERSION 3.20)
 
-if(NOT DEFINED CMAKE_TOOLCHAIN_FILE OR CMAKE_TOOLCHAIN_FILE STREQUAL "")
+if (NOT DEFINED CMAKE_TOOLCHAIN_FILE OR CMAKE_TOOLCHAIN_FILE STREQUAL "")
     set(
             CMAKE_TOOLCHAIN_FILE
             "${CMAKE_CURRENT_LIST_DIR}/toolchain-aarch64-elf.cmake"
             CACHE FILEPATH "Cross toolchain file for AArch64 bare-metal builds"
             FORCE
     )
-endif()
+endif ()
 
 project(myrasos LANGUAGES C ASM)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
+if (NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
-endif()
+endif ()
 
 set(KERNEL_LINKER_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/linker.ld")
 set(KERNEL_MAP_FILE "${CMAKE_CURRENT_BINARY_DIR}/kernel.map")
 
-if(NOT CMAKE_C_COMPILER_ID STREQUAL "GNU")
+if (NOT CMAKE_C_COMPILER_ID STREQUAL "GNU")
     message(FATAL_ERROR "Use a GNU AArch64 bare-metal cross compiler.")
-endif()
+endif ()
 
 add_executable(kernel
         src/start.S
         src/kernel.c
         src/uart.c
         src/uart.h
+        src/exception.c
+        src/exception.h
+        src/exception.S
 )
 
 target_compile_options(kernel PRIVATE

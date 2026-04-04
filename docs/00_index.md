@@ -1,15 +1,18 @@
-
 # Milestone / Docs
 
 00_index.md
 
-[x]: M0 Setup / First boot
-  - 01_setting_up_on_m1_mac.md
-  - 02_first_boot.md
-  - 03_build_run_and_debug.md
-[ ]: M1 UART / Logging
-  - 04_uart_driver.md
-[ ]: M2 Exception / Interrupt
+- [x]: M0 Setup / First boot
+01_setting_up_on_m1_mac.md
+02_first_boot.md
+03_build_run_and_debug.md
+
+- [x]: M1 UART driver
+04_uart_driver.md
+
+- [x]: M2 Exception / Interrupt
+05_exception_and_interrupt.md
+
 [ ]: M3 Timer
 [ ]: M4 Memory allocation / Paging
 [ ]: M5 Thread / Context switch

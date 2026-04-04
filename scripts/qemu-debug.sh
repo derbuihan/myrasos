@@ -16,5 +16,5 @@ exec qemu-system-aarch64 \
     -serial stdio \
     -display none \
     -monitor none \
-    -S \
+    "$@" \
     -gdb tcp:127.0.0.1:1234
