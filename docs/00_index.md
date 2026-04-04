@@ -13,7 +13,10 @@
 - [x]: M2 Exception / Interrupt
 05_exception_and_interrupt.md
 
-[ ]: M3 Timer
+- [ ]: M3 Timer
+06_generic_timer_counter.md
+07_generic_timer_busy_wait.md
+
 [ ]: M4 Memory allocation / Paging
 [ ]: M5 Thread / Context switch
 [ ]: M6 Scheduler

@@ -33,6 +33,9 @@ add_executable(kernel
         src/exception.c
         src/exception.h
         src/exception.S
+        src/timer.c
+        src/timer.h
+        src/timer.S
 )
 
 target_compile_options(kernel PRIVATE
