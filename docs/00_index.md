@@ -15,7 +15,7 @@
 
 - [ ]: M3 Timer
 06_generic_timer_counter.md
-07_generic_timer_busy_wait.md
+07_generic_timer_irq.md
 
 [ ]: M4 Memory allocation / Paging
 [ ]: M5 Thread / Context switch

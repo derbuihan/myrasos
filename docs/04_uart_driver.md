@@ -86,6 +86,45 @@ UART の実装を置く。
 つまり、
 ハードウェア依存の詳細はこのファイルに閉じ込める。
 
+## PL011 UART のメモリマップ
+
+この repo では、QEMU `virt` が見せる PL011 UART を使う。
+`src/uart.c` では次の base address を前提にしている。
+
+```text
+UART0_BASE = 0x09000000
+```
+
+MMIO なので、
+この base address に register ごとの offset を足して触る。
+
+この章で使う register は次。
+
+| register | address | offset | 用途 |
+| --- | --- | --- | --- |
+| `UARTDR` | `0x09000000` | `0x00` | 送受信データ |
+| `UARTFR` | `0x09000018` | `0x18` | FIFO の状態確認 |
+| `UARTIBRD` | `0x09000024` | `0x24` | baud rate の整数部 |
+| `UARTFBRD` | `0x09000028` | `0x28` | baud rate の小数部 |
+| `UARTLCR_H` | `0x0900002c` | `0x2c` | word length, FIFO など |
+| `UARTCR` | `0x09000030` | `0x30` | UART 全体の有効化 |
+| `UARTIMSC` | `0x09000038` | `0x38` | interrupt mask |
+| `UARTICR` | `0x09000044` | `0x44` | interrupt clear |
+
+`src/uart.c` でやっていることは単純で、
+まず `UARTCR` を 0 にして UART を止め、
+`UARTICR` で pending な interrupt を消し、
+baud rate と line control を設定してから
+最後に `UARTCR` で enable している。
+
+文字送信では `UARTFR` の `TXFF` を見て、
+送信 FIFO が埋まっていないときだけ `UARTDR` へ 1 文字書く。
+
+この章で重要なのは、
+UART driver は「文字を出す API」ではあるが、
+実体は「`0x09000000` から始まる MMIO register を触るコード」
+だと理解すること。
+
 ### `src/kernel.c`
 
 `src/kernel.c` には kernel の流れだけを残したい。

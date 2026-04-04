@@ -36,6 +36,9 @@ add_executable(kernel
         src/timer.c
         src/timer.h
         src/timer.S
+        src/gic.c
+        src/gic.h
+        src/mmio.h
 )
 
 target_compile_options(kernel PRIVATE

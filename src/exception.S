@@ -1,5 +1,6 @@
 .section .text
 .global exception_init
+.global irq_enable
 .global exception_vectors
 
 .macro VECTOR id
@@ -11,6 +12,10 @@ exception_init:
     adr x0, exception_vectors
     msr vbar_el1, x0
     isb
+    ret
+
+irq_enable:
+    msr daifclr, #2
     ret
 
 .balign 2048

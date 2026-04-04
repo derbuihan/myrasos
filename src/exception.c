@@ -1,5 +1,10 @@
 #include "exception.h"
+
+#include "gic.h"
+#include "timer.h"
 #include "uart.h"
+
+#define VECTOR_CURRENT_EL_SPX_IRQ 5
 
 static const char* exception_vector_name(uint64_t vector_id)
 {
@@ -25,11 +30,11 @@ static const char* exception_vector_name(uint64_t vector_id)
     return "unknown";
 }
 
-void exception_handle(uint64_t vector_id,
-                      uint64_t esr,
-                      uint64_t elr,
-                      uint64_t far,
-                      uint64_t spsr
+static void exception_handle_dump(uint64_t vector_id,
+                                  uint64_t esr,
+                                  uint64_t elr,
+                                  uint64_t far,
+                                  uint64_t spsr
 )
 {
     uart_puts("exception: ");
@@ -53,7 +58,42 @@ void exception_handle(uint64_t vector_id,
     uart_puts("\n");
 
     uart_puts("halted in exception handler\n");
+}
 
-    for (;;)
-        __asm__ volatile("wfe");
+static void exception_handle_irq()
+{
+    uint32_t iar = gic_ack_irq();
+    uint32_t intid = gic_irq_id(iar);
+
+    uart_puts("exception: current_el_spx_irq\n");
+
+    if (intid == GIC_INTID_EL1_PHYS_TIMER)
+    {
+        timer_handle_irq();
+    }
+    else
+    {
+        uart_puts("unexpected irq intid=");
+        uart_put_hex64(intid);
+        uart_puts("\n");
+    }
+
+    gic_end_irq(iar);
+}
+
+void exception_handle(uint64_t vector_id,
+                      uint64_t esr,
+                      uint64_t elr,
+                      uint64_t far,
+                      uint64_t spsr
+)
+{
+    if (vector_id == VECTOR_CURRENT_EL_SPX_IRQ)
+    {
+        exception_handle_irq();
+        return;
+    }
+
+    exception_handle_dump(vector_id, esr, elr, far, spsr);
+    uart_puts("halted in exception handler\n");
 }

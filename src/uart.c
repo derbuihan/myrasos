@@ -1,5 +1,7 @@
 #include "uart.h"
 
+#include "mmio.h"
+
 #define UART0_BASE 0x09000000UL
 #define UART0_DR   ((volatile uint32_t *)(UART0_BASE + 0x00))
 #define UART0_FR   ((volatile uint32_t *)(UART0_BASE + 0x18))
@@ -10,15 +12,6 @@
 #define UART0_IMSC ((volatile uint32_t *)(UART0_BASE + 0x38))
 #define UART0_ICR  ((volatile uint32_t *)(UART0_BASE + 0x44))
 
-static inline void mmio_write(volatile uint32_t* reg, uint32_t value)
-{
-    *reg = value;
-}
-
-static inline uint32_t mmio_read(volatile uint32_t* reg)
-{
-    return *reg;
-}
 
 void uart_init(void)
 {

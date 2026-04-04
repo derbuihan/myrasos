@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 void exception_init(void);
+void irq_enable(void);
 void exception_handle(uint64_t vector_id,
                       uint64_t esr,
                       uint64_t elr,
